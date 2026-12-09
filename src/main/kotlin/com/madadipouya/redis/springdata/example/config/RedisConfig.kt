@@ -11,7 +11,7 @@ import org.springframework.data.redis.core.RedisTemplate
 import org.springframework.data.redis.listener.ChannelTopic
 import org.springframework.data.redis.listener.RedisMessageListenerContainer
 import org.springframework.data.redis.listener.adapter.MessageListenerAdapter
-import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer
+import org.springframework.data.redis.serializer.GenericJacksonJsonRedisSerializer
 
 @Configuration
 class RedisConfig(val messageListener: MessageListener) {
@@ -38,7 +38,7 @@ class RedisConfig(val messageListener: MessageListener) {
     fun redisTemplate(): RedisTemplate<String, Any> {
         val template: RedisTemplate<String, Any> = RedisTemplate()
         template.setConnectionFactory(jedisConnectionFactory())
-        template.valueSerializer = GenericJackson2JsonRedisSerializer()
+        template.valueSerializer = GenericJacksonJsonRedisSerializer.builder().build()
         return template
     }
 

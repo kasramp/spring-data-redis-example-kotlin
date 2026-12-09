@@ -1,8 +1,6 @@
 package com.madadipouya.redis.springdata.example.controller
 
 import com.fasterxml.jackson.annotation.JsonFormat
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer
 import com.madadipouya.redis.springdata.example.model.Actor
 import com.madadipouya.redis.springdata.example.model.Movie
 import com.madadipouya.redis.springdata.example.service.ActorService
@@ -13,6 +11,8 @@ import org.springframework.format.annotation.DateTimeFormat
 import org.springframework.http.HttpStatus
 import org.springframework.validation.annotation.Validated
 import org.springframework.web.bind.annotation.*
+import tools.jackson.databind.annotation.JsonDeserialize
+import tools.jackson.databind.ext.javatime.deser.LocalDateDeserializer
 import java.time.LocalDate
 
 @RestController

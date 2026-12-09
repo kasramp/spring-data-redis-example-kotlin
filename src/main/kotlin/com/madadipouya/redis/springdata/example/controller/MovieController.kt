@@ -7,9 +7,8 @@ import com.madadipouya.redis.springdata.example.subscription.service.Subscriptio
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.NotBlank
-import jakarta.validation.constraints.PastOrPresent
 import org.springframework.http.HttpStatus
-import org.springframework.http.MediaType.APPLICATION_STREAM_JSON_VALUE
+import org.springframework.http.MediaType.TEXT_EVENT_STREAM_VALUE
 import org.springframework.web.bind.annotation.*
 
 @RestController
@@ -37,12 +36,12 @@ class MovieController(val movieService: MovieService, val subscriptionService: S
     private fun deleteMovie(id: String) = movieService.deleteMovie(id)
 
 
-    @GetMapping(value = ["/subscribe"], produces = [APPLICATION_STREAM_JSON_VALUE])
+    @GetMapping(value = ["/subscribe"], produces = [TEXT_EVENT_STREAM_VALUE])
     private fun subscribeToMovie(): Subscriber = subscriptionService.subscribe(Subscriber())
 
     data class MovieDto(
         @get:NotBlank(message = "Movie name cannot be empty") val name: String?,
         @get:NotBlank(message = "Movie genre cannot be empty") val genre: String?,
-        @get:Min(message = "Movie year should be 1900 or after", value = 1900) @PastOrPresent val year: Int
+        @get:Min(message = "Movie year should be 1900 or after", value = 1900) val year: Int
     )
 }

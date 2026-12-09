@@ -1,5 +1,7 @@
 # Spring Data Redis Example with Kotlin
 
+This project uses Spring Boot 4.2, Kotlin 2.4, Java 25 and Redis 8. The older Spring Boot 3.1 and Redis 7.0 version is in the [spring-boot-3.1.0-redis-7.0](https://github.com/kasramp/spring-data-redis-example-kotlin/releases/tag/spring-boot-3.1.0-redis-7.0) release.
+
 ## Introduction
 
 This example shows how to use Spring Data with Redis to do CRUD operations. Additionally, it demonstrates using Redis as a message broker.
@@ -51,8 +53,8 @@ $ ./mvnw spring-boot:run -Dserver.port=8090
 
 If you have a Redis running in another port or host, simply override below environment variables:
 
-- `SPRING_REDIS_HOST`
-- `SPRING_REDIS_PORT`
+- `SPRING_DATA_REDIS_HOST`
+- `SPRING_DATA_REDIS_PORT`
 
 Or modify `application.properties` file.
 
