@@ -1,6 +1,6 @@
 package com.madadipouya.redis.springdata.example.consumer
 
-import com.fasterxml.jackson.databind.ObjectMapper
+import tools.jackson.databind.ObjectMapper
 import com.madadipouya.redis.springdata.example.model.Movie
 import com.madadipouya.redis.springdata.example.subscription.service.SubscriptionService
 import org.slf4j.Logger
